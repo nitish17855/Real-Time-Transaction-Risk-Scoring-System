@@ -46,7 +46,15 @@ class KafkaService extends EventEmitter {
     try {
       this.kafka = new Kafka({
         clientId: 'risk-detection-backend',
-        brokers: env.KAFKA_BOOTSTRAP_SERVERS.split(','),
+        brokers: env.KAFKA_BOOTSTRAP_SERVERS
+          .split(',')
+          .map(broker => broker.trim()),
+        ssl: true,
+        sasl: {
+          mechanism: 'scram-sha-256',
+          username: env.KAFKA_USERNAME,
+          password: env.KAFKA_PASSWORD,
+        },
         retry: {
           initialRetryTime: 300,
           retries: 10,

@@ -18,6 +18,8 @@ export const env = {
   MODEL_PATH: process.env.MODEL_PATH || path.resolve(__dirname, '../../../Ml/risk_model.pkl'),
   KAFKA_BOOTSTRAP_SERVERS: process.env.KAFKA_BOOTSTRAP_SERVERS || 'localhost:9092',
   USE_KAFKA: process.env.USE_KAFKA || 'false',
+  KAFKA_USERNAME: process.env.KAFKA_USERNAME,
+  KAFKA_PASSWORD: process.env.KAFKA_PASSWORD,
 };
 
 
