@@ -134,9 +134,8 @@ The backend can also integrate Kafka for event-driven transaction processing and
                          ▼        ▼        ▼
                       APPROVE   REVIEW   REJECT 
 
-
-
-                      Transaction Processing Flow
+```
+ Transaction Processing Flow
 
 A transaction such as:
 
@@ -166,7 +165,7 @@ Latency and audit information are recorded.
 Fraud Detection Pipeline
 
 The ML portion is separated from the Node.js application.
-
+```
 Transaction Data
       ↓
 FeatureEngine
@@ -186,6 +185,7 @@ fraud_probability
 RiskDecisionEngine
       ↓
 APPROVE / REVIEW / REJECT
+```
 
 Feature engineering is performed in the Node.js application while model inference is handled by Python.
 
@@ -208,6 +208,9 @@ The Risk Decision Engine converts that probability into an application-level dec
           ┌────────────┼────────────┐
           ▼            ▼            ▼
        APPROVE       REVIEW       REJECT
+
+
+
 
 A rejected transaction is prevented from completing and generates a fraud alert.
 
@@ -270,7 +273,7 @@ HTTP status
 details
 
 This allows the frontend and API consumers to handle different failure conditions programmatically.
-
+```
 Backend Structure
 Backend/
 ├── src/
@@ -344,7 +347,7 @@ Ml/
 ├── model_metadata.json
 ├── risk_model.pkl
 └── threshold.json
-
+```
 The trained XGBoost model is loaded by the Python inference layer.
 
 Model metadata is used to validate that the serving pipeline is compatible with the trained model.
@@ -371,7 +374,7 @@ The backend contains a dedicated KafkaService responsible for Kafka-related func
 The system supports switching between direct processing and Kafka-based processing through pipeline configuration.
 
 Conceptually:
-
+```
 Direct Mode
 
 Node.js
@@ -394,7 +397,7 @@ Consumer
 Processing
    ↓
 ML / Result
-
+```
 Kafka events can also be streamed to the frontend using Server-Sent Events.
 
 Observability
@@ -426,7 +429,7 @@ Transactions requiring investigation generate fraud alerts.
 Testing
 
 The backend contains tests covering areas including:
-
+```
 tests/
 ├── e2eSystem.test.js
 ├── featureEngine.test.js
@@ -435,8 +438,10 @@ tests/
 ├── pythonMLBridge.test.js
 └── transactionEngine.test.js
 
-The test suite covers transaction processing, feature engineering, model validation, observability, Python integration, and the transaction engine.
+```
 
+The test suite covers transaction processing, feature engineering, model validation, observability, Python integration, and the transaction engine.
+```
 Tech Stack
 Backend
 Node.js
@@ -459,6 +464,7 @@ Tailwind CSS
 Infrastructure
 Docker
 Docker Compose
+```
 Running the Project
 1. Clone the repository
 git clone <repository-url>
