@@ -1,0 +1,21 @@
+{
+  "modelVersion": "1.0.0",
+  "trainedAt": "2026-08-01T20:00:00Z",
+  "modelType": "XGBClassifier",
+  "features": [
+    "amount",
+    "oldbalanceOrg",
+    "newbalanceOrig",
+    "oldbalanceDest",
+    "newbalanceDest",
+    "sender_balance_change",
+    "receiver_balance_change",
+    "type_CASH_OUT",
+    "type_DEBIT",
+    "type_PAYMENT",
+    "type_TRANSFER"
+  ],
+  "target": "isFraud",
+  "encoder": "OneHotEncoder(drop='first')",
+  "featureEngineeringVersion": "v1"
+}

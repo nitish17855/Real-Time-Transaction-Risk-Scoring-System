@@ -1,0 +1,5 @@
+{
+  "approveThreshold": 0.30,
+  "rejectThreshold": 0.70,
+  "defaultDecision": "REVIEW"
+}
