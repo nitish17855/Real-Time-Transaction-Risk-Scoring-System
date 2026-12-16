@@ -560,6 +560,3 @@ CI/CD pipeline
 Containerized frontend and ML services
 Improved fraud model evaluation and retraining pipeline
 
-A few claims above are directly supported by the project material—for example, the 11-feature inference path, persistent Python process, JSON-line IPC, row locking, optimistic locking, and pending transaction design. :contentReference[oaicite:2]{index=2}
-
-**One thing I'd change before putting this on GitHub:** don't blindly copy the entire README as-is. Your re
